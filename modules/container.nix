@@ -117,7 +117,9 @@
                 # https://blog.beardhatcode.be/2020/12/Declarative-Nixos-Containers.html#give-internet-access
                 # https://wiki.archlinux.org/title/Systemd-nspawn#Use_NAT_networking
                 enable = true;
-                internalInterfaces = [ "ve-${name}" ];
+                internalInterfaces =
+                  assert lib.stringLength name <= 12; # prevent the host NIC name for container got truncated and randomized https://www.freedesktop.org/software/systemd/man/latest/systemd-nspawn.html#-n as it's being referenced in https://github.com/NixOS/nixpkgs/blob/a2ed7e8d882c2b9deba7b7c2cc8e1a97b29aa415/nixos/modules/services/networking/nat-iptables.nix#L63
+                  [ "ve-${name}" ];
                 externalInterface = container.n0099.outboundInterface;
               }
             )
