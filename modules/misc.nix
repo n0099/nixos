@@ -25,16 +25,6 @@
         services = {
           vnstat.enable = true;
           netdata.enable = true;
-          kmscon = {
-            enable = true;
-            useXkbConfig = true;
-            fonts = [
-              {
-                name = "FiraCode Nerd Font Ret";
-                package = pkgs.nerd-fonts.fira-code;
-              }
-            ];
-          };
         };
         programs.atop = {
           enable = true;
@@ -54,5 +44,13 @@
         in
         { boot.initrd = config; } // config
       )
+      {
+        services.kmscon = {
+          enable = true;
+          useXkbConfig = true;
+          config.font-name = "FiraCode Nerd Font Ret";
+        };
+        fonts.packages = [ pkgs.nerd-fonts.fira-code ];
+      }
     ];
 }
